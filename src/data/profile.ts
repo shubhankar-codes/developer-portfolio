@@ -17,6 +17,11 @@ export const profile = {
     cgpa: 7.39,
   },
 
+  availableForWork: true,
+
+  availabilityText:
+    "Open to internships & full-time roles",
+
   socials: {
     github: "https://github.com/shubhankar-codes",
 
