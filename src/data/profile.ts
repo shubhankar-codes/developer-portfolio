@@ -17,6 +17,30 @@ export const profile = {
     cgpa: 7.39,
   },
 
+  photo: null,
+
+  about: {
+    title: "More than just code.",
+
+    paragraphs: [
+      "I'm a Computer Science and Artificial Intelligence undergraduate passionate about building reliable, scalable and meaningful software.",
+
+      "My interests lie in backend engineering, distributed systems, cloud infrastructure and artificial intelligence. I enjoy understanding how systems work behind the scenes, from API design to database architecture.",
+
+      "I believe in learning by building, experimenting with new technologies and solving real-world engineering problems.",
+    ],
+
+    motto: "Always learning. Always building.",
+  },
+
+  interests: [
+    "Backend Engineering",
+    "Distributed Systems",
+    "System Design",
+    "Cloud Computing",
+    "Artificial Intelligence",
+  ],
+
   availableForWork: true,
 
   availabilityText:
@@ -34,3 +58,7 @@ export const profile = {
     resume: "/resume.pdf",
   },
 };
+
+
+
+

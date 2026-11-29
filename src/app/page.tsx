@@ -1,5 +1,6 @@
 import Navbar from "@/components/Navbar";
 import Hero from "@/components/Hero";
+import About from "@/components/About";
 
 import { profile } from "@/data/profile";
 
@@ -11,20 +12,7 @@ export default function Home() {
       <main>
         <Hero />
 
-        <section
-          id="about"
-          className="container portfolio-section"
-        >
-          <h2>01 / About Me</h2>
-
-          <div className="brutal-card">
-            <p>{profile.description}</p>
-
-            <p style={{ marginTop: "12px" }}>
-              {profile.education.degree}
-            </p>
-          </div>
-        </section>
+        <About />
 
         <section
           id="projects"
