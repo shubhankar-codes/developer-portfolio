@@ -1,6 +1,7 @@
 import Navbar from "@/components/Navbar";
 import Hero from "@/components/Hero";
 import About from "@/components/About";
+import SectionHeading from "@/components/SectionHeading";
 
 import { profile } from "@/data/profile";
 
@@ -17,8 +18,14 @@ export default function Home() {
         <section
           id="projects"
           className="container portfolio-section"
+          aria-labelledby="project-heading"
         >
-          <h2>02 / Selected Works</h2>
+          <SectionHeading
+            number="02"
+            title="Selected Works."
+            subtitle="A showcase of my projects and contributions."
+            id="project-heading"
+          />
 
           <div className="brutal-card">
             <h3>LinkPebble</h3>
@@ -29,9 +36,13 @@ export default function Home() {
         <section
           id="skills"
           className="container portfolio-section"
+          aria-labelledby="skills-heading"
         >
-          <h2>03 / Technical Skills</h2>
-
+          <SectionHeading
+            number="03"
+            title="Technical Skills"
+            id="skills-heading"
+          />
           <div className="brutal-card">
             <p>
               Backend Engineering · Full Stack · Cloud · AI
@@ -42,15 +53,16 @@ export default function Home() {
         <section
           id="contact"
           className="container portfolio-section"
+          aria-labelledby="contact-heading"
         >
-          <h2>04 / Let&apos;s Connect</h2>
+          <SectionHeading
+            number="04"
+            title="Let&apos;s Connect"
+            subtitle="Interested in collaborating or discussing software development opportunities?"
+            id="contact-heading"
+          />
 
           <div className="brutal-card">
-            <p>
-              Interested in collaborating or discussing
-              software development opportunities?
-            </p>
-
             <div className="hero-actions">
               <a
                 href={profile.socials.linkedin}

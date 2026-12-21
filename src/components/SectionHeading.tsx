@@ -12,21 +12,17 @@ export default function SectionHeading({
   id,
 }: SectionHeadingProps) {
   return (
-    <div className="section-heading">
-
+    <header className="section-heading">
       <div className="section-heading-top">
-
         <span
           className="section-number"
           aria-hidden="true"
         >
           {number}
         </span>
-
         <h2 id={id}>
           {title}
         </h2>
-
       </div>
 
       {subtitle && (
@@ -34,7 +30,6 @@ export default function SectionHeading({
           {subtitle}
         </p>
       )}
-
-    </div>
+    </header>
   );
 }

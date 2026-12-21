@@ -9,6 +9,7 @@ import {
 } from "lucide-react";
 
 import SectionHeading from "@/components/SectionHeading";
+
 import { profile } from "@/data/profile";
 
 export default function About() {
@@ -26,68 +27,81 @@ export default function About() {
       />
 
       <div className="about-grid">
-
-        {/* Introduction Card */}
+        {/* Introduction */}
 
         <article className="brutal-card about-intro">
-
           <div className="card-label">
-            <Terminal size={18} aria-hidden="true" />
+            <Terminal
+              size={18}
+              aria-hidden="true"
+            />
+
             01 / INTRODUCTION
           </div>
 
           <h3>{profile.about.title}</h3>
 
-          {profile.about.paragraphs.map(
-            (paragraph, index) => (
-              <p key={index}>{paragraph}</p>
-            )
-          )}
+          {profile.about.paragraphs.map((paragraph) => (
+            <p key={paragraph}>
+              {paragraph}
+            </p>
+          ))}
 
           <div className="about-motto">
-            <ArrowUpRight size={18} aria-hidden="true" />
+            <ArrowUpRight
+              size={18}
+              aria-hidden="true"
+            />
+
             {profile.about.motto}
           </div>
-
         </article>
 
-        {/* Profile Photograph Card */}
+        {/* Profile */}
 
         <article className="brutal-card about-photo">
-
           <div className="photo-frame">
-
             {profile.photo ? (
               <Image
                 src={profile.photo}
                 alt={`Portrait of ${profile.name}`}
                 fill
-                sizes="(max-width: 600px) 90vw, (max-width: 900px) 45vw, 360px"
+                sizes="(max-width: 600px) 280px,
+                       (max-width: 900px) 45vw,
+                       360px"
                 className="profile-image"
               />
             ) : (
-              <div className="photo-placeholder">
+              <div
+                className="photo-placeholder"
+                aria-hidden="true"
+              >
                 SM.
               </div>
             )}
-
           </div>
 
           <h3>{profile.name}</h3>
 
           <div className="photo-location">
-            <MapPin size={16} aria-hidden="true" />
+            <MapPin
+              size={16}
+              aria-hidden="true"
+            />
+
             {profile.location}
           </div>
-
         </article>
 
-        {/* Education Card */}
+        {/* Education */}
 
         <article className="brutal-card about-education">
-
           <div className="card-label">
-            <GraduationCap size={20} aria-hidden="true" />
+            <GraduationCap
+              size={20}
+              aria-hidden="true"
+            />
+
             02 / EDUCATION
           </div>
 
@@ -101,39 +115,25 @@ export default function About() {
             Expected graduation:{" "}
             {profile.education.graduation}
           </div>
-
         </article>
 
-        {/* CGPA Card */}
-
-        {/* <article className="brutal-card about-cgpa">
-
-          <span className="card-label">
-            03 / ACADEMICS
-          </span>
-
-          <div className="cgpa-value">
-            {profile.education.cgpa.toFixed(2)}
-          </div>
-
-          <p>CGPA / 10</p>
-        </article> */}
-
-        {/* Engineering Interests Card */}
+        {/* Engineering interests */}
 
         <article className="brutal-card about-interests">
-
           <div className="card-label">
-            <Code2 size={18} aria-hidden="true" />
-            04 / ENGINEERING INTERESTS
+            <Code2
+              size={18}
+              aria-hidden="true"
+            />
+
+            03 / ENGINEERING INTERESTS
           </div>
 
-          <h3>What excites me.</h3>
+          <h3>What interests me.</h3>
 
-          <div className="interest-list">
-
+          <ul className="interest-list">
             {profile.interests.map((interest) => (
-              <span
+              <li
                 key={interest}
                 className="interest-tag"
               >
@@ -141,14 +141,12 @@ export default function About() {
                   className="interest-dot"
                   aria-hidden="true"
                 />
+
                 {interest}
-              </span>
+              </li>
             ))}
-
-          </div>
-
+          </ul>
         </article>
-
       </div>
     </section>
   );

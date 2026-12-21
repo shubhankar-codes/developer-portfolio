@@ -6,7 +6,7 @@ export const profile = {
   headline: "Building systems that scale.",
 
   description:
-    "Computer Science and AI undergraduate passionate about backend engineering, distributed systems, cloud infrastructure and artificial intelligence.",
+    "Computer Science and AI undergraduate passionate about backend engineering, distributed systems and cloud infrastructure. I build projects like LinkPebble, a URL shortener, and explore resilient systems through an adaptive load-balancing prototype.",
 
   location: "India",
 
@@ -20,14 +20,14 @@ export const profile = {
   photo: null,
 
   about: {
-    title: "More than just code.",
+    title: "I like knowing how things work.",
 
     paragraphs: [
-      "I'm a Computer Science and Artificial Intelligence undergraduate passionate about building reliable, scalable and meaningful software.",
+      "I'm studying Computer Science and Artificial Intelligence at Graphic Era University, where I'm building a foundation in software engineering.",
 
-      "My interests lie in backend engineering, distributed systems, cloud infrastructure and artificial intelligence. I enjoy understanding how systems work behind the scenes, from API design to database architecture.",
+      "I'm drawn to backend engineering, distributed systems, and cloud infrastructure, especially the design decisions that keep services reliable as they grow. I've explored request distribution by building an adaptive load-balancing prototype, and I've also developed LinkPebble, a URL shortener.",
 
-      "I believe in learning by building, experimenting with new technologies and solving real-world engineering problems.",
+      "These projects have made me curious about how real systems behave under changing conditions. Right now, I'm learning more about computer networks, system design, and cloud technologies while practicing how to turn ideas into maintainable, useful software.",
     ],
 
     motto: "Always learning. Always building.",
@@ -39,6 +39,7 @@ export const profile = {
     "System Design",
     "Cloud Computing",
     "Artificial Intelligence",
+    "Computer Networks",
   ],
 
   availableForWork: true,

@@ -1,14 +1,31 @@
 :root {
+  /* Base colors */
+
   --background: #fcfcfc;
   --foreground: #111111;
+  --grid-color: #e0e0e0;
+
+  /* Accent colors */
+
   --green: #9ef0a8;
   --yellow: #ffdf91;
   --purple: #d8ccff;
   --pink: #ffb8c6;
-  --grid-color: #e0e0e0;
+
+  /* Borders */
 
   --border: 3px solid #111111;
+
+  /* Shadows */
+
   --shadow: 6px 6px 0px #111111;
+  --shadow-sm: 4px 4px 0px #111111;
+  --shadow-lg: 9px 9px 0px #111111;
+
+  /* Layout */
+
+  --container-width: 1120px;
+  --navbar-height: 84px;
 }
 
 * {
@@ -106,17 +123,8 @@ button {
   box-shadow: none;
 }
 
-@media (prefers-reduced-motion: reduce) {
-  html {
-    scroll-behavior: auto;
-  }
-
-  * {
-    transition: none !important;
-  }
-}
 .hero {
-  padding-block: 90px;
+  padding-block: clamp(3.5rem, 8vw, 5.625rem);
 }
 
 .intro-label {
@@ -136,7 +144,7 @@ button {
   border: var(--border);
   box-shadow: 9px 9px 0px #111111;
 
-  padding: 28px 36px;
+  padding: clamp(1.25rem, 4vw, 2.25rem);
 }
 
 .hero-title h1 {
@@ -157,7 +165,7 @@ button {
 
 .hero-description {
   max-width: 720px;
-  font-size: 16px;
+  font-size: clamp(0.875rem, 2.6vw, 1rem);
   line-height: 1.9;
 }
 
@@ -194,18 +202,6 @@ button {
 }
 
 @media (max-width: 600px) {
-  .hero {
-    padding-block: 56px;
-  }
-
-  .hero-title {
-    padding: 20px;
-  }
-
-  .hero-description {
-    font-size: 14px;
-  }
-
   .social-links {
     gap: 18px;
     font-size: 13px;
@@ -237,10 +233,8 @@ button {
 } */
 
 .navbar {
-  position: fixed;
+  position: sticky;
   top: 0;
-  left: 0;
-  right: 0; /* or width: 100%; */
   z-index: 100;
 
   background: var(--background);
@@ -254,7 +248,7 @@ button {
   align-items: center;
   justify-content: space-between;
 
-  min-height: 84px;
+  min-height: var(--navbar-height);
   gap: 24px;
 }
 
@@ -360,7 +354,7 @@ button {
 /* Prevent sticky navbar from hiding sections */
 
 section[id] {
-  scroll-margin-top: 110px;
+  scroll-margin-top: calc(var(--navbar-height) + 12px);
 }
 
 /* Responsive navigation */
@@ -395,6 +389,9 @@ section[id] {
     box-shadow: var(--shadow);
 
     padding: 20px;
+    max-height: calc(100dvh - var(--navbar-height) - 24px);
+    overflow-y: auto;
+    overscroll-behavior: contain;
   }
 
   .mobile-navigation > a:not(.brutal-button) {
@@ -503,28 +500,39 @@ HERO ENHANCEMENTS
   }
 }
 
-.hero-top {
+.hero .hero-top {
   animation: fade-up 0.5s ease-out both;
 }
 
-.hero-title {
+.hero .hero-title {
   animation: fade-up 0.5s ease-out 0.1s both;
 }
 
-.hero-headline {
+.hero .hero-headline {
   animation: fade-up 0.5s ease-out 0.2s both;
 }
 
-.hero-description {
+.hero .hero-description {
   animation: fade-up 0.5s ease-out 0.3s both;
 }
 
-.hero-actions {
+.hero .hero-actions {
   animation: fade-up 0.5s ease-out 0.4s both;
 }
 
-.social-links {
+.hero .social-links {
   animation: fade-up 0.5s ease-out 0.5s both;
+}
+
+@media (max-width: 480px) {
+  .hero .hero-actions {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .hero .hero-actions .brutal-button {
+    width: 100%;
+  }
 }
 
 @media (max-width: 600px) {
@@ -539,24 +547,33 @@ HERO ENHANCEMENTS
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .hero *,
-  .status-dot::after {
+  *,
+  *::before,
+  *::after {
     animation: none !important;
+    scroll-behavior: auto !important;
+    transition: none !important;
   }
 }
 
-/* This is Resuable section For headings */
+/* Shared portfolio sections */
 
-.section-heading {
-  margin-bottom: 32px;
+.portfolio-section {
+  padding-block: clamp(48px, 7vw, 96px);
 }
 
-.section-heaeding-top {
+/* Section headings */
+
+.section-heading {
+  margin-bottom: 36px;
+}
+
+.section-heading-top {
   display: flex;
   align-items: center;
   flex-wrap: wrap;
-  gap: 16px;
 
+  gap: 16px;
 }
 
 .section-number {
@@ -570,28 +587,53 @@ HERO ENHANCEMENTS
   min-width: 48px;
   padding: 8px 12px;
 
+  font-family: var(--font-mono), monospace;
   font-size: 18px;
-  font-weight:700;
+  font-weight: 700;
 }
 
-.portfolio_section .section-heading h2 {
+.portfolio-section .section-heading h2 {
   margin: 0;
 
-  font-size: clamp(2 rev, 3rev);
-  letter-spacing: -2px;
+  font-size: clamp(2rem, 4vw, 3.5rem);
+  letter-spacing: -0.04em;
+  line-height: 1.15;
 
   text-decoration: underline;
-  text-decoration-color:#65d980;
+  text-decoration-color: #65d980;
   text-decoration-thickness: 5px;
   text-underline-offset: 7px;
 }
 
 .section-subtitle {
-  margin-top: 16px;
+  margin-top: 18px;
+
+  max-width: 640px;
+
   color: #555;
   font-size: 14px;
+  line-height: 1.7;
 }
 
+@media (max-width: 600px) {
+  .section-heading {
+    margin-bottom: 26px;
+  }
+
+  .section-heading-top {
+    gap: 12px;
+  }
+
+  .section-number {
+    min-width: 38px;
+    padding: 6px 10px;
+    font-size: 14px;
+  }
+
+  .section-subtitle {
+    font-size: 13px;
+  }
+}
 /* ========================================
    ABOUT BENTO GRID
 ======================================== */
@@ -736,6 +778,8 @@ HERO ENHANCEMENTS
 }
 
 .university-name {
+  margin-top: 12px;
+
   font-size: 14px;
   font-weight: 700;
 }
@@ -743,14 +787,15 @@ HERO ENHANCEMENTS
 .education-year {
   display: inline-block;
 
-  border: 2px solid #111;
-  background: var(--green);
+  border: 2px solid var(--foreground);
+  background: white;
 
-  padding: 6px 12px;
+  padding: 8px 14px;
   margin-top: 20px;
 
   font-size: 12px;
   font-weight: 700;
+  box-shadow: 3px 3px 0 var(--foreground);
 }
 
 /* CGPA card */
@@ -798,6 +843,10 @@ HERO ENHANCEMENTS
   display: flex;
   flex-wrap: wrap;
   gap: 16px;
+
+  list-style: none;
+  margin: 0;
+  padding: 0;
 }
 
 .interest-tag {
@@ -836,9 +885,13 @@ HERO ENHANCEMENTS
    ABOUT RESPONSIVENESS
 ======================================== */
 
+/* Tablet */
+
 @media (max-width: 900px) {
   .about-grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-columns:
+      repeat(2, minmax(0, 1fr));
+
     gap: 20px;
   }
 
@@ -848,22 +901,24 @@ HERO ENHANCEMENTS
 
   .about-photo {
     grid-column: span 1;
-    grid-row: span 2;
+    grid-row: auto;
   }
 
   .about-education {
     grid-column: span 1;
   }
 
-  .about-cgpa {
-    grid-column: span 1;
-    min-height: 160px;
+  .about-interests {
+    grid-column: 1 / -1;
   }
 }
+
+/* Mobile */
 
 @media (max-width: 600px) {
   .about-grid {
     grid-template-columns: minmax(0, 1fr);
+
     gap: 20px;
   }
 
@@ -880,11 +935,12 @@ HERO ENHANCEMENTS
   }
 
   .about-intro p {
-    font-size: 13px;
+    font-size: 14px;
+    line-height: 1.8;
   }
 
-  .about-cgpa {
-    min-height: 180px;
+  .about-motto {
+    font-size: 12px;
   }
 
   .interest-list {
@@ -892,16 +948,17 @@ HERO ENHANCEMENTS
   }
 
   .interest-tag {
-    font-size: 11px;
+    font-size: 12px;
     max-width: 100%;
+
+    padding: 8px 12px;
   }
 
-  .section-heading-top {
-    gap: 12px;
+  .about-education h3 {
+    font-size: 1.3rem;
   }
 
-  .section-number {
-    min-width: 38px;
-    font-size: 14px;
+  .university-name {
+    font-size: 13px;
   }
 }

@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { Menu, X, ArrowUpRight } from "lucide-react";
 
 import { navigation } from "@/data/navigation";
@@ -8,24 +8,60 @@ import { navigation } from "@/data/navigation";
 export default function Navbar() {
   const [isOpen, setIsOpen] = useState(false);
 
+  const toggleRef = useRef<HTMLButtonElement>(null);
+
+  useEffect(() => {
+    const desktopNavigation = window.matchMedia("(min-width: 851px)");
+    const closeOnDesktop = (event: MediaQueryListEvent) => {
+      if (event.matches) {
+        setIsOpen(false);
+      }
+    };
+
+    desktopNavigation.addEventListener("change", closeOnDesktop);
+
+    return () => {
+      desktopNavigation.removeEventListener("change", closeOnDesktop);
+    };
+  }, []);
+
+  // Close mobile navigation
+  function closeMenu() {
+    setIsOpen(false);
+  }
+
+  // Toggle mobile navigation
+  function toggleMenu() {
+    setIsOpen((previous) => !previous);
+  }
+
   return (
     <header className="navbar">
       <nav
         className="navbar-inner container"
         aria-label="Main navigation"
         onKeyDown={(event) => {
-          if (event.key === "Escape") {
-            setIsOpen(false);
+          if (event.key === "Escape" && isOpen) {
+            closeMenu();
+            toggleRef.current?.focus();
+          }
+        }}
+        onBlur={(event) => {
+          if (
+            isOpen &&
+            !event.currentTarget.contains(event.relatedTarget)
+          ) {
+            closeMenu();
           }
         }}
       >
-        {/* Personal Logo */}
+        {/* Personal branding */}
 
         <a
           href="#home"
           className="brand"
-          aria-label="Go to homepage"
-          onClick={() => setIsOpen(false)}
+          aria-label="Shubhankar Mishra homepage"
+          onClick={closeMenu}
         >
           <span className="brand-logo">SM.</span>
 
@@ -34,7 +70,7 @@ export default function Navbar() {
           </span>
         </a>
 
-        {/* Desktop Navigation */}
+        {/* Desktop navigation */}
 
         <div className="desktop-navigation">
           {navigation.map((item) => (
@@ -48,32 +84,43 @@ export default function Navbar() {
           ))}
         </div>
 
-        {/* Contact Button */}
+        {/* Desktop contact button */}
 
         <a
           href="#contact"
           className="nav-contact brutal-button"
         >
           Contact
-          <ArrowUpRight size={18} />
+
+          <ArrowUpRight
+            size={18}
+            aria-hidden="true"
+          />
         </a>
 
-        {/* Mobile Menu Button */}
+        {/* Mobile menu toggle */}
 
         <button
+          ref={toggleRef}
           type="button"
           className="mobile-toggle"
-          onClick={() => setIsOpen((prev) => !prev)}
+          onClick={toggleMenu}
           aria-label={
-            isOpen ? "Close navigation" : "Open navigation"
+            isOpen
+              ? "Close navigation"
+              : "Open navigation"
           }
           aria-expanded={isOpen}
           aria-controls="mobile-navigation"
         >
-          {isOpen ? <X size={26} /> : <Menu size={26} />}
+          {isOpen ? (
+            <X size={26} aria-hidden="true" />
+          ) : (
+            <Menu size={26} aria-hidden="true" />
+          )}
         </button>
 
-        {/* Mobile Navigation */}
+        {/* Mobile navigation */}
 
         <div
           id="mobile-navigation"
@@ -84,7 +131,7 @@ export default function Navbar() {
             <a
               key={item.href}
               href={item.href}
-              onClick={() => setIsOpen(false)}
+              onClick={closeMenu}
             >
               {item.label}
             </a>
@@ -93,10 +140,14 @@ export default function Navbar() {
           <a
             href="#contact"
             className="brutal-button"
-            onClick={() => setIsOpen(false)}
+            onClick={closeMenu}
           >
             Contact
-            <ArrowUpRight size={18} />
+
+            <ArrowUpRight
+              size={18}
+              aria-hidden="true"
+            />
           </a>
         </div>
       </nav>
